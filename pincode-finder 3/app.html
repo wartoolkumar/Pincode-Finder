@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pincode Finder</title>
+<link rel="icon" href="icon128.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="band">
+  <header>
+    <span class="brand"><img src="icon128.png" alt="" width="32" height="32">Pincode Finder</span>
+    <nav><a href="README.txt" target="_blank">How to use</a><a class="mail" href="#">Get help</a></nav>
+  </header>
+  <div class="hero">
+    <div>
+      <h1>Where can this be delivered?</h1>
+      <p id="stores"></p>
+      <form id="form">
+        <div class="row">
+          <div class="country">
+            <label for="country">Country</label>
+            <select id="country"></select>
+          </div>
+          <div class="grow">
+            <label for="link">Product link</label>
+            <input id="link" type="text" required placeholder="Paste a product page address" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div class="split">
+              <label for="scope">Where to look</label>
+              <button id="useList" class="link" type="button">Upload my own list</button>
+            </div>
+            <select id="scope">
+              <option value="cities"></option>
+              <option value="near"></option>
+              <option value="districts"></option>
+              <option value="state"></option>
+              <option value="all"></option>
+              <option value="list"></option>
+            </select>
+          </div>
+          <div id="stateBox" hidden>
+            <label for="state" id="stateLabel"></label>
+            <select id="state"></select>
+          </div>
+          <div class="home">
+            <label for="home"><span id="homeLabel"></span> <span class="soft">(optional)</span></label>
+            <input id="home" type="text" maxlength="10" autocomplete="off">
+          </div>
+        </div>
+
+        <div id="listBox" hidden>
+          <input id="file" type="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt,.pdf" hidden>
+          <button id="drop" type="button">
+            <strong id="dropTitle"></strong>
+            <span id="dropText"></span>
+          </button>
+          <p id="listProblem" role="alert" hidden></p>
+          <details id="listDetails" hidden>
+            <summary>See or edit the list</summary>
+            <textarea id="listText" rows="6" spellcheck="false" aria-label="Codes to check"></textarea>
+            <button id="listRemove" type="button">Remove this list</button>
+          </details>
+        </div>
+
+        <div class="row end">
+          <p id="estimate" class="soft grow"></p>
+          <button id="go" class="primary" type="submit">Check availability</button>
+        </div>
+        <p id="listNote" class="soft"></p>
+      </form>
+      <div id="notice" role="alert" hidden></div>
+    </div>
+    <figure>
+      <canvas id="map" role="img"></canvas>
+      <div id="tip" hidden></div>
+      <figcaption id="key" hidden>
+        <span><i class="dot yes"></i>Delivers</span>
+        <span><i class="dot no"></i><span class="noText"></span></span>
+        <span class="oosOnly"><i class="dot oos"></i>Out of stock</span>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <section id="result" hidden>
+    <p id="product"></p>
+    <h2 id="headline" aria-live="polite"></h2>
+    <p id="nearest"></p>
+    <div id="progressBox">
+      <progress id="progress" max="1" value="0" aria-label="Scan progress"></progress>
+      <span id="progressText"></span>
+      <button id="stop" type="button">Pause</button>
+      <button id="resume" type="button" hidden>Resume</button>
+    </div>
+    <div id="filters" class="tiles" role="group" aria-label="Show in the table">
+      <button type="button" data-show="yes"><b></b><span><i class="dot yes"></i>Delivers</span></button>
+      <button type="button" data-show="no"><b></b><span><i class="dot no"></i><span class="noText"></span></span></button>
+      <button type="button" data-show="oos" class="oosOnly"><b></b><span><i class="dot oos"></i>Out of stock</span></button>
+      <button type="button" data-show=""><b></b><span>All checked</span></button>
+    </div>
+    <div class="row tools">
+      <input id="search" class="grow" type="search" aria-label="Filter results">
+      <button id="csv" type="button">Download CSV</button>
+      <button id="clear" type="button">Clear results</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th id="codeCol"></th><th>Place</th><th id="stateCol"></th><th id="lastCol">Delivery</th><th id="kmCol" hidden>Distance</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="more" class="soft"></p>
+    </div>
+  </section>
+  <footer>
+    <p>Something not working, or have a question? Email <a class="mail address" href="#"></a></p>
+    <p class="soft">Version <span id="version"></span></p>
+  </footer>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>
